@@ -1,22 +1,22 @@
 {
   "manifest_version": 3,
   "name": "StandUp Clock - Health Reminder",
-  "version": "1.0.0",
-  "description": "A beautiful digital clock extension that reminds you to stand up and move for better health.",
-  
+  "version": "2.0.0",
+  "description": "A premium health that keeps you moving. Beautiful digital clock with stand-up reminders, streak tracking, and insights.",
+
   "permissions": [
     "notifications",
     "alarms",
     "storage"
   ],
-  
+
   "background": {
     "service_worker": "background.js"
   },
-  
+
   "action": {
     "default_popup": "popup.html",
-    "default_title": "StandUp Clock",
+    "default_title": "StandUp Clock — Vibrant Vitality",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -24,20 +24,16 @@
       "128": "icons/icon128.png"
     }
   },
-  
+
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  
+
   "options_page": "options.html",
-  
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  },
-  
+
   "author": "Mostafa Salama",
   "homepage_url": "https://github.com/MostafaSalama/100-PROJECTS"
 }

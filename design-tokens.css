@@ -1,0 +1,133 @@
+/* ============================================================
+   DESIGN TOKENS — The Vitality Horizon System
+   StandUp Clock Chrome Extension
+   ============================================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Surface Palette ─────────────────────────────────── */
+  --surface:                    #060e20;
+  --surface-dim:                #060e20;
+  --surface-bright:             #1f2b49;
+  --surface-container-lowest:   #000000;
+  --surface-container-low:      #091328;
+  --surface-container:          #0f1930;
+  --surface-container-high:     #141f38;
+  --surface-container-highest:  #192540;
+  --surface-variant:            #192540;
+  --surface-tint:               #72dcff;
+  --background:                 #060e20;
+
+  /* ── Primary ─────────────────────────────────────────── */
+  --primary:                    #72dcff;
+  --primary-dim:                #00c3ed;
+  --primary-container:          #00d2ff;
+  --primary-fixed:              #00d2ff;
+  --primary-fixed-dim:          #00c3ed;
+  --on-primary:                 #004c5e;
+  --on-primary-container:       #004253;
+  --on-primary-fixed:           #002c38;
+  --on-primary-fixed-variant:   #004c5e;
+  --inverse-primary:            #00687f;
+
+  /* ── Secondary ───────────────────────────────────────── */
+  --secondary:                  #dd8bfb;
+  --secondary-dim:              #ce7eec;
+  --secondary-container:        #6e208c;
+  --secondary-fixed:            #f2c1ff;
+  --secondary-fixed-dim:        #ebadff;
+  --on-secondary:               #4c0068;
+  --on-secondary-container:     #f1bfff;
+  --on-secondary-fixed:         #580078;
+  --on-secondary-fixed-variant: #792c97;
+
+  /* ── Tertiary (Health / Vitality) ────────────────────── */
+  --tertiary:                   #bfffd8;
+  --tertiary-dim:               #40f0a5;
+  --tertiary-container:         #54ffb2;
+  --tertiary-fixed:             #54ffb2;
+  --tertiary-fixed-dim:         #40f0a5;
+  --on-tertiary:                #006842;
+  --on-tertiary-container:      #005e3c;
+  --on-tertiary-fixed:          #00492e;
+  --on-tertiary-fixed-variant:  #006943;
+
+  /* ── Error ───────────────────────────────────────────── */
+  --error:                      #ff716c;
+  --error-dim:                  #d7383b;
+  --error-container:            #9f0519;
+  --on-error:                   #490006;
+  --on-error-container:         #ffa8a3;
+
+  /* ── Neutral / On-Surface ────────────────────────────── */
+  --on-surface:                 #dee5ff;
+  --on-surface-variant:         #a3aac4;
+  --on-background:              #dee5ff;
+  --outline:                    #6d758c;
+  --outline-variant:            #40485d;
+  --inverse-surface:            #faf8ff;
+  --inverse-on-surface:         #4d556b;
+
+  /* ── Typography ──────────────────────────────────────── */
+  --font-headline:              'Space Grotesk', sans-serif;
+  --font-body:                  'Inter', sans-serif;
+  --font-label:                 'Inter', sans-serif;
+
+  /* Display Scale (Clock) */
+  --display-lg:                 3.5rem;
+  --display-md:                 2.5rem;
+  --display-sm:                 2rem;
+
+  /* Headline Scale */
+  --headline-lg:                1.75rem;
+  --headline-md:                1.5rem;
+  --headline-sm:                1.25rem;
+
+  /* Title Scale */
+  --title-lg:                   1.125rem;
+  --title-md:                   1rem;
+  --title-sm:                   0.875rem;
+
+  /* Body Scale */
+  --body-lg:                    1rem;
+  --body-md:                    0.875rem;
+  --body-sm:                    0.75rem;
+
+  /* Label Scale */
+  --label-lg:                   0.875rem;
+  --label-md:                   0.75rem;
+  --label-sm:                   0.6875rem;
+
+  /* ── Roundedness ─────────────────────────────────────── */
+  --radius-sm:                  0.5rem;
+  --radius-md:                  1rem;
+  --radius-lg:                  2rem;
+  --radius-xl:                  3rem;
+  --radius-full:                9999px;
+
+  /* ── Elevation & Shadows ─────────────────────────────── */
+  --shadow-ambient:             0 20px 40px -10px rgba(114, 220, 255, 0.08);
+  --shadow-glow-primary:        0 10px 20px -5px rgba(0, 210, 255, 0.3);
+  --shadow-glow-tertiary:       0 10px 20px -5px rgba(64, 240, 165, 0.3);
+  --shadow-glow-secondary:      0 10px 20px -5px rgba(221, 139, 251, 0.25);
+  --ghost-border:               rgba(64, 72, 93, 0.15);
+
+  /* ── Gradients ───────────────────────────────────────── */
+  --gradient-primary:           linear-gradient(45deg, #72dcff, #00d2ff);
+  --gradient-tertiary:          linear-gradient(45deg, #bfffd8, #40f0a5);
+  --gradient-secondary:         linear-gradient(45deg, #dd8bfb, #ce7eec);
+  --gradient-surface-glow:      radial-gradient(circle at top right, rgba(114, 220, 255, 0.05), transparent 40%),
+                                radial-gradient(circle at bottom left, rgba(64, 240, 165, 0.03), transparent 30%);
+
+  /* ── Glass ───────────────────────────────────────────── */
+  --glass-bg:                   rgba(25, 37, 64, 0.4);
+  --glass-blur:                 blur(16px);
+  --glass-border:               rgba(255, 255, 255, 0.05);
+
+  /* ── Transitions ─────────────────────────────────────── */
+  --transition-fast:            150ms ease;
+  --transition-normal:          250ms ease;
+  --transition-slow:            400ms ease;
+}

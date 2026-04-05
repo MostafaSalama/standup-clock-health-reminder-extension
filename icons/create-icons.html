@@ -2,117 +2,221 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Extension Icons</title>
+    <title>StandUp Clock — Icon Generator</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-        .icon-generator {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .icon-preview {
-            display: inline-block;
-            margin: 10px;
-            text-align: center;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .icon-content {
+            background: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-weight: bold;
-            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            gap: 2rem;
         }
-        .icon-16 { width: 16px; height: 16px; font-size: 8px; }
-        .icon-32 { width: 32px; height: 32px; font-size: 16px; }
-        .icon-48 { width: 48px; height: 48px; font-size: 24px; }
-        .icon-128 { width: 128px; height: 128px; font-size: 64px; }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #72dcff;
+        }
+        .icons {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .icon-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        canvas {
+            border-radius: 12px;
+            image-rendering: pixelated;
+        }
+        .label {
+            font-size: 0.875rem;
+            color: #a3aac4;
+        }
+        button {
+            background: linear-gradient(45deg, #72dcff, #00d2ff);
+            color: #004c5e;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
         .instructions {
-            background: #e3f2fd;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #2196f3;
-            margin-top: 20px;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            color: #a3aac4;
+            font-size: 0.875rem;
         }
     </style>
 </head>
 <body>
-    <h1>StandUp Clock Extension Icons</h1>
-    
-    <div class="icon-generator">
-        <h2>Icon Previews (Convert to PNG)</h2>
-        <p>Right-click each icon and "Save as PNG" or take screenshots and resize:</p>
-        
-        <div class="icon-preview">
-            <div class="icon-content icon-16">⏰</div>
-            <div>16x16px</div>
-        </div>
-        
-        <div class="icon-preview">
-            <div class="icon-content icon-32">⏰</div>
-            <div>32x32px</div>
-        </div>
-        
-        <div class="icon-preview">
-            <div class="icon-content icon-48">⏰</div>
-            <div>48x48px</div>
-        </div>
-        
-        <div class="icon-preview">
-            <div class="icon-content icon-128">⏰</div>
-            <div>128x128px</div>
-        </div>
-    </div>
-    
-    <div class="instructions">
-        <h3>📝 How to Create Icons:</h3>
-        <ol>
-            <li><strong>Quick Method:</strong> Take screenshots of each icon above and save as PNG files</li>
-            <li><strong>Professional Method:</strong> Use tools like:
-                <ul>
-                    <li><strong>Canva:</strong> Create 128x128 design, then resize for other sizes</li>
-                    <li><strong>GIMP/Photoshop:</strong> Create vector-based icon with clock emoji</li>
-                    <li><strong>Online Icon Generator:</strong> Search "Chrome extension icon generator"</li>
-                    <li><strong>Figma:</strong> Create scalable icon design</li>
-                </ul>
-            </li>
-            <li><strong>File Names:</strong> Save as:
-                <ul>
-                    <li>icon16.png (16x16 pixels)</li>
-                    <li>icon32.png (32x32 pixels)</li>
-                    <li>icon48.png (48x48 pixels)</li>
-                    <li>icon128.png (128x128 pixels)</li>
-                </ul>
-            </li>
-        </ol>
-        
-        <h3>🎨 Design Guidelines:</h3>
-        <ul>
-            <li>Use the clock emoji (⏰) or a custom clock design</li>
-            <li>Use the gradient colors: #667eea to #764ba2</li>
-            <li>Keep it simple and recognizable at small sizes</li>
-            <li>Ensure good contrast and readability</li>
-        </ul>
-    </div>
-    
+    <h1>StandUp Clock Icon Generator</h1>
+
+    <div class="icons" id="iconContainer"></div>
+
+    <button onclick="downloadAll()">Download All Icons</button>
+
+    <p class="instructions">
+        Click the button above to download all icon sizes. Place them in the <code>icons/</code> folder.
+    </p>
+
     <script>
-        // Add right-click context menu for saving icons
-        document.querySelectorAll('.icon-content').forEach(icon => {
-            icon.addEventListener('contextmenu', (e) => {
-                console.log('Right-click to save icon as PNG');
-            });
+        const sizes = [16, 32, 48, 128];
+
+        function drawIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const s = size; // shorthand
+            const center = s / 2;
+
+            // Background — deep midnight with subtle gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, s, s);
+            bgGrad.addColorStop(0, '#060e20');
+            bgGrad.addColorStop(1, '#0f1930');
+            ctx.fillStyle = bgGrad;
+
+            // Rounded rectangle background
+            const r = s * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(s - r, 0);
+            ctx.quadraticCurveTo(s, 0, s, r);
+            ctx.lineTo(s, s - r);
+            ctx.quadraticCurveTo(s, s, s - r, s);
+            ctx.lineTo(r, s);
+            ctx.quadraticCurveTo(0, s, 0, s - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.save();
+            ctx.clip();
+
+            // Ambient glow (top-right cyan)
+            const glowR = s * 0.6;
+            const glow = ctx.createRadialGradient(s * 0.75, s * 0.15, 0, s * 0.75, s * 0.15, glowR);
+            glow.addColorStop(0, 'rgba(114, 220, 255, 0.15)');
+            glow.addColorStop(1, 'rgba(114, 220, 255, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, s, s);
+
+            // Bottom-left tertiary glow
+            const glow2 = ctx.createRadialGradient(s * 0.2, s * 0.85, 0, s * 0.2, s * 0.85, s * 0.5);
+            glow2.addColorStop(0, 'rgba(64, 240, 165, 0.08)');
+            glow2.addColorStop(1, 'rgba(64, 240, 165, 0)');
+            ctx.fillStyle = glow2;
+            ctx.fillRect(0, 0, s, s);
+
+            // Clock circle - outer ring
+            const clockR = s * 0.3;
+            ctx.beginPath();
+            ctx.arc(center, center, clockR, 0, Math.PI * 2);
+            ctx.strokeStyle = '#72dcff';
+            ctx.lineWidth = Math.max(s * 0.04, 1);
+            ctx.stroke();
+
+            // Clock hands - hour
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            const hourAngle = -Math.PI / 4; // 10 o'clock position
+            ctx.lineTo(
+                center + Math.cos(hourAngle) * clockR * 0.5,
+                center + Math.sin(hourAngle) * clockR * 0.5
+            );
+            ctx.strokeStyle = '#72dcff';
+            ctx.lineWidth = Math.max(s * 0.06, 1.5);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Clock hands - minute
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            const minuteAngle = Math.PI / 6; // 2 o'clock direction
+            ctx.lineTo(
+                center + Math.cos(minuteAngle) * clockR * 0.7,
+                center + Math.sin(minuteAngle) * clockR * 0.7
+            );
+            ctx.strokeStyle = '#40f0a5';
+            ctx.lineWidth = Math.max(s * 0.04, 1);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Center dot
+            ctx.beginPath();
+            ctx.arc(center, center, Math.max(s * 0.04, 1), 0, Math.PI * 2);
+            ctx.fillStyle = '#72dcff';
+            ctx.fill();
+
+            // Pulse arcs (health indicator)
+            if (s >= 32) {
+                const pulseR = clockR + s * 0.1;
+                ctx.beginPath();
+                ctx.arc(center, center, pulseR, -Math.PI * 0.3, Math.PI * 0.1);
+                ctx.strokeStyle = 'rgba(64, 240, 165, 0.6)';
+                ctx.lineWidth = Math.max(s * 0.025, 1);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(center, center, pulseR, Math.PI * 0.6, Math.PI * 1.0);
+                ctx.strokeStyle = 'rgba(114, 220, 255, 0.4)';
+                ctx.stroke();
+            }
+
+            ctx.restore();
+
+            return canvas;
+        }
+
+        // Render icons
+        const container = document.getElementById('iconContainer');
+        const canvases = {};
+
+        sizes.forEach(size => {
+            const wrap = document.createElement('div');
+            wrap.className = 'icon-wrap';
+
+            const canvas = drawIcon(size);
+            canvases[size] = canvas;
+
+            // Display at 2x for small sizes
+            const displaySize = Math.max(size * (size < 64 ? 3 : 1), 64);
+            canvas.style.width = displaySize + 'px';
+            canvas.style.height = displaySize + 'px';
+
+            const label = document.createElement('span');
+            label.className = 'label';
+            label.textContent = `${size}×${size}`;
+
+            wrap.appendChild(canvas);
+            wrap.appendChild(label);
+            container.appendChild(wrap);
         });
+
+        function downloadAll() {
+            sizes.forEach(size => {
+                const canvas = canvases[size];
+                const link = document.createElement('a');
+                link.download = `icon${size}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
     </script>
 </body>
 </html>
